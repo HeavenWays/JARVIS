@@ -16,9 +16,11 @@ jobs:
           java-version: "17"
       - uses: android-actions/setup-android@v3
       - run: sdkmanager "platform-tools" "platforms;android-34" "build-tools;34.0.0"
+      - uses: gradle/actions/setup-gradle@v4
+        with:
+          gradle-version: "8.9"
       - run: echo "GROQ_API_KEY=${{ secrets.GROQ_API_KEY }}" > local.properties
-      - run: gradle wrapper --gradle-version 8.9
-      - run: ./gradlew assembleDebug --no-daemon --stacktrace
+      - run: gradle assembleDebug --no-daemon --stacktrace
       - uses: actions/upload-artifact@v4
         with:
           name: jarvis-apk
